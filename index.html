@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman PASKIBRA</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1, h2 { color: #2c3e50; }
+    .section { margin-bottom: 20px; padding: 15px; border: 1px solid #ccc; border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f4f4f4; }
+  </style>
+</head>
+<body>
+
+  <h1>Pengumuman PASKIBRA SMK Nawa Bhakti Kebumen</h1>
+
+  <div class="section" id="ucapan-terpilih">
+    <h2>Ucapan Selamat</h2>
+    <p id="pesan-terpilih"></p>
+  </div>
+
+  <div class="section" id="motivasi-cadangan">
+    <h2>Motivasi Semangat</h2>
+    <p id="pesan-cadangan"></p>
+  </div>
+
+  <div class="section" id="catatan-penting">
+    <h2>Catatan Penting</h2>
+    <ul id="list-catatan"></ul>
+  </div>
+
+  <div class="section" id="daftar-peserta">
+    <h2>Daftar Peserta</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama</th>
+          <th>Kelas</th>
+          <th>Keterangan</th>
+          <th>Jabatan</th>
+        </tr>
+      </thead>
+      <tbody id="tabel-peserta"></tbody>
+    </table>
+  </div>
+
+  <script>
+    fetch('data.json')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('pesan-terpilih').textContent = data.pengumuman.pesan_terpilih;
+        document.getElementById('pesan-cadangan').textContent = data.pengumuman.pesan_cadangan;
+
+        const listCatatan = document.getElementById('list-catatan');
+        data.pengumuman.catatan_penting.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          listCatatan.appendChild(li);
+        });
+
+        const tbody = document.getElementById('tabel-peserta');
+        data.pengumuman.peserta.forEach(p => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${p.no}</td>
+            <td>${p.nama}</td>
+            <td>${p.kelas}</td>
+            <td>${p.keterangan}</td>
+            <td>${p.jabatan}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      });
+  </script>
+
+</body>
+</html>
